@@ -1,6 +1,7 @@
 export default {
   lang: 'en',
   titulo: 'Felipe Koji Nakamura',
+  tituloPagina: 'Felipe Koji Nakamura | Industrial automation and 3D printing',
   descricao: 'Industrial automation and 3D printing in Pindamonhangaba, Brazil. What I study, what I build and what I did before.',
   pular: 'Skip to content',
   idioma: { href: '/', rotulo: 'PT', lang: 'pt-BR', nome: 'Ver em português' },

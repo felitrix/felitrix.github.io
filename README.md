@@ -7,4 +7,4 @@ npm install
 npm run dev
 ```
 
-Publicar: `npm run build` e `npx gh-pages -d dist --nojekyll`, com o GitHub Pages apontando para a branch `gh-pages`.
+Publicar: `npm run publicar`. Roda o teste e o build e envia `dist/` para a branch `gh-pages`, de onde o GitHub Pages serve o site.
