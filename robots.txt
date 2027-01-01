@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://felitrix.github.io/sitemap.xml
