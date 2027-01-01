@@ -1,0 +1,116 @@
+---
+import '@fontsource-variable/fira-code';
+import '../styles.css';
+
+const { t } = Astro.props;
+const url = new URL(Astro.url.pathname, Astro.site).href;
+const foto = new URL('/img/felipe-og.jpg', Astro.site).href;
+const email = 'felipekojinakamura@proton.me';
+const links = [
+  ['e-mail', `mailto:${email}`, email],
+  ['LinkedIn', 'https://www.linkedin.com/in/fipe/', '/in/fipe'],
+  ['GitHub', 'https://github.com/felitrix', '@felitrix'],
+];
+const pessoa = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: t.titulo,
+  alternateName: ['Felipe Koji', 'Felitrix', 'Fipe'],
+  url,
+  image: foto,
+  email: `mailto:${email}`,
+  homeLocation: { '@type': 'Place', name: 'Pindamonhangaba, São Paulo, Brasil' },
+  affiliation: { '@type': 'Organization', name: 'NeoVale 3D', url: 'https://neovale3d.com.br/' },
+  sameAs: links.slice(1).map(([, href]) => href),
+};
+---
+<!doctype html>
+<html lang={t.lang}>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{t.titulo}</title>
+  <meta name="description" content={t.descricao}>
+  <meta name="theme-color" content="#f2f2f2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1e1e1e" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href={url}>
+  <link rel="alternate" hreflang="pt-BR" href={new URL('/', Astro.site).href}>
+  <link rel="alternate" hreflang="en" href={new URL('/en/', Astro.site).href}>
+  <link rel="alternate" hreflang="x-default" href={new URL('/', Astro.site).href}>
+  <link rel="icon" href="/img/favicon.ico">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content={t.titulo}>
+  <meta property="og:description" content={t.descricao}>
+  <meta property="og:url" content={url}>
+  <meta property="og:image" content={foto}>
+  <meta name="twitter:card" content="summary">
+  <script type="application/ld+json" set:html={JSON.stringify(pessoa)} />
+</head>
+<body>
+  <a class="pular" href="#conteudo">{t.pular}</a>
+  <main id="conteudo">
+    <header id="sobre">
+      <div class="topo">
+        <p class="prompt">felipe@pinda:~$ {t.comando}</p>
+        <a href={t.idioma.href} lang={t.idioma.lang} hreflang={t.idioma.lang} aria-label={`${t.idioma.rotulo}: ${t.idioma.nome}`}>{t.idioma.rotulo}</a>
+      </div>
+      <img src="/img/felipe.webp" width="160" height="160" alt={t.fotoAlt}>
+      <h1>{t.titulo}</h1>
+      <p>{t.apresentacao}<span class="cursor" aria-hidden="true">█</span></p>
+      <ul class="atalhos">
+        {links.map(([nome, href]) => <li><a href={href} rel="me">{nome}</a></li>)}
+      </ul>
+    </header>
+
+    <section>
+      <h2>{t.agora.titulo}</h2>
+      <ul>
+        <li><a class="neovale" href="https://neovale3d.com.br/">NeoVale 3D</a>, {t.agora.neovale}</li>
+        {t.agora.itens.map((item) => <li>{item}</li>)}
+      </ul>
+    </section>
+
+    <section id="projetos">
+      <h2>{t.projetos.titulo}</h2>
+      {t.projetos.itens.map((p) => (
+        <article>
+          <h3>{p.nome}</h3>
+          <p>{p.texto}</p>
+          {p.pontos && <ul class="pontos">{p.pontos.map((ponto) => <li>{ponto}</li>)}</ul>}
+          <ul class="tags">{p.tags.map((tag) => <li>{tag}</li>)}</ul>
+          {p.fotos?.length > 0 && (
+            <div class="fotos">
+              {p.fotos.map(([src, alt]) => (
+                <img src={src} alt={alt} loading="lazy">
+              ))}
+            </div>
+          )}
+        </article>
+      ))}
+    </section>
+
+    <section>
+      <h2>{t.antes.titulo}</h2>
+      <dl>
+        {t.antes.itens.map(([quando, oque]) => (<dt>{quando}</dt><dd>{oque}</dd>))}
+      </dl>
+    </section>
+
+    <section>
+      <h2>{t.fora.titulo}</h2>
+      <p>{t.fora.texto}</p>
+    </section>
+
+    <section id="contato">
+      <h2>{t.contato.titulo}</h2>
+      <ul>
+        {links.map(([nome, href, texto]) => <li>{nome}: <a href={href} rel="me">{texto}</a></li>)}
+      </ul>
+    </section>
+  </main>
+  <footer>
+    <p>Felipe; Felitrix; Fipe; Fipesky; Koji.</p>
+    <a href="https://github.com/felitrix/felitrix.github.io">{t.codigo}</a>
+  </footer>
+</body>
+</html>

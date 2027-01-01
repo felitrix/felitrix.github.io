@@ -1,17 +1,10 @@
-# Felipe Koji Nakamura — site pessoal
+# Felipe Koji Nakamura
 
-Portfólio pessoal de Felipe Koji Nakamura, publicado no GitHub Pages.
+Site pessoal, feito em Astro. O texto fica em `src/content/`, o layout em `src/components/Home.astro`.
 
-O site apresenta sua trajetória entre automação industrial, mecatrônica, manufatura aditiva, operações e negócios, com a NeoVale 3D como projeto principal.
+```bash
+npm install
+npm run dev
+```
 
-## Tecnologias
-
-- HTML semântico
-- CSS responsivo
-- Dados estruturados Schema.org
-- Open Graph e Twitter Cards
-- Sitemap e robots.txt
-
-## Desenvolvimento local
-
-Por ser um site estático, basta servir a pasta raiz com qualquer servidor HTTP local.
+Publicar: `npm run build` e `npx gh-pages -d dist --nojekyll`, com o GitHub Pages apontando para a branch `gh-pages`.
