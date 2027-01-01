@@ -1,0 +1,19 @@
+{
+  "name": "felitrix.github.io",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "test": "node --test",
+    "publicar": "npm test && npm run build && gh-pages -d dist --nojekyll --dotfiles"
+  },
+  "dependencies": {
+    "@fontsource-variable/fira-code": "^6.0.1",
+    "astro": "^7.5.8"
+  },
+  "devDependencies": {
+    "gh-pages": "6.3.0"
+  }
+}
